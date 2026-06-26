@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Dashboard
+</h2>
+
+
+<!-- Statistics -->
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h6>Total Employees</h6>
+                <h1>{{ total_employees }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h6>Active Employees</h6>
+                <h1>{{ active_employees }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h6>Inactive Employees</h6>
+                <h1>{{ inactive_employees }}</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row">
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h6>Total Departments</h6>
+                <h1>{{ total_departments }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h6>Total Designations</h6>
+                <h1>{{ total_designations }}</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Recent Employees -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header">
+        <h5 class="mb-0">
+            Recent Employees
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Joining Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for employee in recent_employees %}
+
+                <tr>
+
+                    <td>
+
+                        {% if employee.profile_picture %}
+                            <img
+                                src="{{ employee.profile_picture.url }}"
+                                width="50"
+                                height="50"
+                                class="rounded-circle"
+                                style="object-fit: cover;"
+                            >
+                        {% else %}
+                            No Image
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ employee.first_name }}
+                            {{ employee.last_name }}
+                        </strong>
+                        <br>
+                        <small>
+                            {{ employee.employee_id }}
+                        </small>
+                    </td>
+
+                    <td>
+                        {{ employee.department }}
+                    </td>
+
+                    <td>
+                        {{ employee.joining_date }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No employees added yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Quick Actions -->
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <a
+            href="{% url 'add_employee' %}"
+            class="btn btn-primary w-100">
+            Add Employee
+        </a>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <a
+            href="{% url 'add_department' %}"
+            class="btn btn-success w-100">
+            Add Department
+        </a>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <a
+            href="{% url 'add_designation' %}"
+            class="btn btn-warning w-100">
+            Add Designation
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

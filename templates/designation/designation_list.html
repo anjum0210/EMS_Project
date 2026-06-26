@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Designations
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Designations</h2>
+
+    <a href="{% url 'add_designation' %}"
+       class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i>
+        Add Designation
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Created</th>
+                    <th width="180">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for designation in designations %}
+
+                <tr>
+                    <td>{{ designation.id }}</td>
+                    <td>{{ designation.name }}</td>
+                    <td>{{ designation.description }}</td>
+                    <td>{{ designation.created_at|date:"d M Y" }}</td>
+
+                    <td>
+                        <a href="{% url 'edit_designation' designation.id %}"
+                           class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil"></i>
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_designation' designation.id %}"
+                           class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i>
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No designations found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Department
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <h4>Edit Department</h4>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Department Name
+                </label>
+
+                {{ form.name }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Description
+                </label>
+
+                {{ form.description }}
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Update
+            </button>
+
+            <a href="{% url 'department_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

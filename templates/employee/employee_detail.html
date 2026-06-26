@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Employee Details
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <h4>Employee Profile</h4>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3 text-center">
+
+                {% if employee.profile_picture %}
+                    <img src="{{ employee.profile_picture.url }}"
+                         class="img-fluid rounded-circle">
+                {% else %}
+                    <p>No Image</p>
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-9">
+
+                <h4>
+                    {{ employee.first_name }}
+                    {{ employee.last_name }}
+                </h4>
+
+                <hr>
+
+                <p><strong>Employee ID:</strong> {{ employee.employee_id }}</p>
+                <p><strong>Email:</strong> {{ employee.email }}</p>
+                <p><strong>Phone:</strong> {{ employee.phone }}</p>
+                <p><strong>Gender:</strong> {{ employee.gender }}</p>
+                <p><strong>Date of Birth:</strong> {{ employee.date_of_birth }}</p>
+                <p><strong>Joining Date:</strong> {{ employee.joining_date }}</p>
+                <p><strong>Department:</strong> {{ employee.department }}</p>
+                <p><strong>Designation:</strong> {{ employee.designation }}</p>
+                <p><strong>Address:</strong> {{ employee.address }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
