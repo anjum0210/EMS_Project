@@ -1,36 +1,133 @@
-<div class="bg-white border-end vh-100">
-  <div class="p-3">
-    <h5>Menu</h5>
-    <hr />
+<div class="bg-white border-end vh-100" style="width:260px;">
+    <div class="p-3">
 
-    <ul class="nav flex-column">
-      <li class="nav-item mb-2">
-        <a href="#" class="nav-link">
-          <i class="bi bi-speedometer2"></i>
-          Dashboard
-        </a>
-      </li>
+        <h5 class="fw-bold">WorkSphere HRMS</h5>
+        <hr>
 
-      <li class="nav-item mb-2">
-        <a href="#" class="nav-link">
-          <i class="bi bi-building"></i>
-          Departments
-        </a>
-      </li>
+        <ul class="nav flex-column">
 
-      <li class="nav-item mb-2">
-        <a href="{% url 'designation_list' %}" class="nav-link">
-          <i class="bi bi-diagram-3"></i>
-          Designations
-        </a>
-      </li>
+            <!-- Dashboard -->
+            <li class="nav-item mb-2">
+                <a href="{% url 'dashboard' %}" class="nav-link">
+                    <i class="bi bi-speedometer2 me-2"></i>
+                    Dashboard
+                </a>
+            </li>
 
-      <li class="nav-item mb-2">
-        <a href="{% url 'employee_list' %}" class="nav-link">
-          <i class="bi bi-people"></i>
-          Employees
-        </a>
-      </li>
-    </ul>
-  </div>
+            <!-- Departments -->
+            <li class="nav-item mb-2">
+                <a href="{% url 'department_list' %}" class="nav-link">
+                    <i class="bi bi-building me-2"></i>
+                    Departments
+                </a>
+            </li>
+
+            <!-- Designations -->
+            <li class="nav-item mb-2">
+                <a href="{% url 'designation_list' %}" class="nav-link">
+                    <i class="bi bi-diagram-3 me-2"></i>
+                    Designations
+                </a>
+            </li>
+
+            <!-- Employees -->
+            <li class="nav-item mb-2">
+                <a href="{% url 'employee_list' %}" class="nav-link">
+                    <i class="bi bi-people me-2"></i>
+                    Employees
+                </a>
+            </li>
+
+            <!-- Leave Management -->
+            <li class="nav-item">
+
+                <a class="nav-link"
+                   data-bs-toggle="collapse"
+                   href="#leaveMenu"
+                   role="button"
+                   aria-expanded="false">
+
+                    <i class="bi bi-calendar-check me-2"></i>
+                    Leave Management
+                </a>
+
+                <div class="collapse" id="leaveMenu">
+
+                    <ul class="nav flex-column ms-3 mt-2">
+
+                        <li class="nav-item">
+                            <a href="{% url 'leave_type_list' %}" class="nav-link">
+                                <i class="bi bi-tags me-2"></i>
+                                Leave Types
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{% url 'leave_list' %}" class="nav-link">
+                                <i class="bi bi-calendar2-week me-2"></i>
+                                Leave Applications
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{% url 'add_leave' %}" class="nav-link">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Apply Leave
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </li>
+
+            <!-- Attendance -->
+            <li class="nav-item mt-2">
+
+                <a class="nav-link"
+                   data-bs-toggle="collapse"
+                   href="#attendanceMenu"
+                   role="button"
+                   aria-expanded="false">
+
+                    <i class="bi bi-clock-history me-2"></i>
+                    Attendance
+                </a>
+
+                <div class="collapse" id="attendanceMenu">
+
+                    <ul class="nav flex-column ms-3 mt-2">
+
+                        <li class="nav-item">
+                            <a href="{% url 'attendance_list' %}" class="nav-link">
+                                Attendance List
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{% url 'add_attendance' %}" class="nav-link">
+                                Mark Attendance
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </li>
+
+            <hr>
+
+            <!-- Logout -->
+            <li class="nav-item">
+                <a href="{% url 'accounts:logout' %}" class="nav-link text-danger">
+                    <i class="bi bi-box-arrow-right me-2"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
 </div>

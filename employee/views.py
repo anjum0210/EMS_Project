@@ -1,16 +1,16 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.db.models import Q
+from accounts.decorators import allowed_roles
 from .models import Employee
 from .forms import EmployeeForm
-from django.db.models import Q
-from django.core.paginator import Paginator
+# from django.core.paginator import Paginator
 
 
-from django.shortcuts import render
-from django.db.models import Q
-from .models import Employee
 
-
+@login_required
+@allowed_roles(['Admin', 'HR'])
 def employee_list(request):
     query = request.GET.get('q')
 
@@ -45,6 +45,9 @@ def employee_list(request):
         context
     )
 
+
+@login_required
+@allowed_roles
 def add_employee(request):
     form = EmployeeForm(
         request.POST or None,
@@ -71,7 +74,8 @@ def add_employee(request):
         context
     )
 
-
+@login_required
+@allowed_roles
 def employee_detail(request, pk):
     employee = get_object_or_404(Employee,pk=pk)
     
@@ -87,6 +91,8 @@ def employee_detail(request, pk):
     )
 
 
+@login_required
+@allowed_roles
 def edit_employee(request, pk):
     employee = get_object_or_404(
         Employee,
@@ -121,6 +127,8 @@ def edit_employee(request, pk):
     )
 
 
+@login_required
+@allowed_roles
 def delete_employee(request, pk):
     employee = get_object_or_404(
         Employee,

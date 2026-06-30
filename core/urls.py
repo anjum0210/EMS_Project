@@ -22,9 +22,13 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('dashboard.urls')),
-    path('departments/', include('department.urls')),
+    path('accounts/', include('accounts.urls')),
+    path('department/', include('department.urls')),
     path('designations/', include('designation.urls')),
     path('employees/', include('employee.urls')),
+    path('leave-management/', include('leave_management.urls')),
+    path('attendance/', include('attendance.urls')),
+
 ]
 
 if settings.DEBUG:

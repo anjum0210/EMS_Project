@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Employee
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <h4>Add Employee</h4>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Add
+            </button>
+
+            <a href="{% url 'employee_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
