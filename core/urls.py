@@ -25,8 +25,8 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('department/', include('department.urls')),
     path('designations/', include('designation.urls')),
-    path('employees/', include('employee.urls')),
-    path('leave-management/', include('leave_management.urls')),
+    path('employee/', include('employee.urls')),
+    path('leave_management/', include('leave_management.urls')),
     path('attendance/', include('attendance.urls')),
 
 ]

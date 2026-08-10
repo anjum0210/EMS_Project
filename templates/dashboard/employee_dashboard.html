@@ -1,0 +1,407 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Employee Dashboard
+{% endblock %}
+
+{% block content %}
+
+<!-- Welcome -->
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-body">
+
+        <h2>
+            {{ greeting }}, {{ request.user.username }} 👋
+        </h2>
+
+        <p class="text-muted mb-0">
+            Welcome to WorkSphere HRMS
+        </p>
+
+    </div>
+
+</div>
+
+<!-- Top Cards -->
+<div class="row">
+
+    <!-- My Profile -->
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+                    My Profile
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>
+
+                    <strong>Name :</strong>
+
+                    {{ employee }}
+
+                </p>
+
+                <p>
+
+                    <strong>Department :</strong>
+
+                    {{ employee.department }}
+
+                </p>
+
+                <p>
+
+                    <strong>Designation :</strong>
+
+                    {{ employee.designation }}
+
+                </p>
+
+                <p>
+
+                    <strong>Email :</strong>
+
+                    {{ request.user.email }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Today's Attendance -->
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+
+                    Today's Attendance
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                {% if today_attendance %}
+
+                    <p>
+
+                        <strong>Status :</strong>
+
+                        {% if today_attendance.check_in and not today_attendance.check_out %}
+
+                            <span class="badge bg-success">
+
+                                Working
+
+                            </span>
+
+                        {% elif today_attendance.check_out %}
+
+                            <span class="badge bg-primary">
+
+                                Completed
+
+                            </span>
+
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Time In :</strong>
+
+                        {{ today_attendance.check_in }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Time Out :</strong>
+
+                        {% if today_attendance.check_out %}
+
+                            {{ today_attendance.check_out }}
+
+                        {% else %}
+
+                            --
+
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Working Hours :</strong>
+
+                        {{ today_attendance.working_hours|default:"Running..." }}
+
+                    </p>
+
+                    {% if not today_attendance.check_out %}
+
+                        <a href="{% url 'time_out' %}"
+                           class="btn btn-danger">
+
+                            Time Out
+
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="alert alert-warning">
+
+                        You haven't checked in today.
+
+                    </div>
+
+                    <a href="{% url 'time_in' %}"
+                       class="btn btn-success">
+
+                        Time In
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Leave Summary -->
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    My Leave Summary
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>
+
+                    Pending :
+
+                    <span class="badge bg-warning text-dark">
+
+                        {{ pending_my_leaves }}
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Approved :
+
+                    <span class="badge bg-success">
+
+                        {{ approved_my_leaves }}
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Rejected :
+
+                    <span class="badge bg-danger">
+
+                        {{ rejected_my_leaves }}
+
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Quick Actions -->
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-header bg-info text-white">
+
+        <h5 class="mb-0">
+
+            Quick Actions
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <a href="{% url 'time_in' %}"
+           class="btn btn-success me-2">
+
+            Time In
+
+        </a>
+
+        <a href="{% url 'time_out' %}"
+           class="btn btn-danger me-2">
+
+            Time Out
+
+        </a>
+
+        <a href="{% url 'apply_leave' %}"
+           class="btn btn-warning me-2">
+
+            Apply Leave
+
+        </a>
+
+        <a href="{% url 'my_leaves' %}"
+           class="btn btn-primary">
+
+            My Leaves
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Recent Leave History -->
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-secondary text-white">
+
+        <h5 class="mb-0">
+
+            Recent Leave History
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>Leave Type</th>
+
+                    <th>Start Date</th>
+
+                    <th>End Date</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for leave in recent_my_leaves %}
+
+                <tr>
+
+                    <td>{{ leave.leave_type }}</td>
+
+                    <td>{{ leave.start_date }}</td>
+
+                    <td>{{ leave.end_date }}</td>
+
+                    <td>
+
+                        {% if leave.status == "Approved" %}
+
+                            <span class="badge bg-success">
+
+                                Approved
+
+                            </span>
+
+                        {% elif leave.status == "Rejected" %}
+
+                            <span class="badge bg-danger">
+
+                                Rejected
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Pending
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center">
+
+                        No Leave History Found
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

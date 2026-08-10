@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}My Attendance{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <h2>My Attendance</h2>
+            <p class="text-muted">
+                View your attendance history, working hours and status.
+            </p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">Attendance Records</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if attendances %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Working Hours</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for attendance in attendances %}
+
+                        <tr>
+
+                            <td>{{ attendance.date }}</td>
+
+                            <td>
+                                {% if attendance.check_in %}
+                                    {{ attendance.check_in }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if attendance.check_out %}
+                                    {{ attendance.check_out }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if attendance.working_hours %}
+                                    {{ attendance.working_hours }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if attendance.status == 'Present' %}
+                                    <span class="badge bg-success">
+                                        Present
+                                    </span>
+
+                                {% elif attendance.status == 'Late' %}
+                                    <span class="badge bg-warning text-dark">
+                                        Late
+                                    </span>
+
+                                {% elif attendance.status == 'Absent' %}
+                                    <span class="badge bg-danger">
+                                        Absent
+                                    </span>
+
+                                {% elif attendance.status == 'Half Day' %}
+                                    <span class="badge bg-info text-dark">
+                                        Half Day
+                                    </span>
+
+                                {% else %}
+                                    {{ attendance.status }}
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ attendance.remarks|default:"-" }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="alert alert-info">
+                No attendance records found.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

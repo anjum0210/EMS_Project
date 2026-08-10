@@ -1,0 +1,387 @@
+{% extends 'base.html' %}
+
+{% block title %}
+HR Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2>{{ greeting }}, {{ request.user.username }} 👋</h2>
+
+    <p class="text-muted">
+        Welcome to WorkSphere HRMS
+    </p>
+
+</div>
+
+<div class="row g-3 mb-4">
+
+    <!-- My Profile -->
+
+    <div class="col-md-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5 class="mb-0">
+                    👤 My Profile
+                </h5>
+                
+
+            </div>
+
+            <div class="card-body">
+
+                {% if employee %}
+
+                    <p><strong>Name :</strong> {{ employee.first_name }} {{ employee.last_name }}</p>
+
+                    <p><strong>Employee ID :</strong> {{ employee.employee_id }}</p>
+
+                    <p><strong>Department :</strong> {{ employee.department }}</p>
+
+                    <p><strong>Designation :</strong> {{ employee.designation }}</p>
+
+                    <p><strong>Email :</strong> {{ employee.email }}</p>
+
+                    <p><strong>Phone :</strong> {{ employee.phone }}</p>
+
+                   
+                {% else %}
+
+                    <div class="alert alert-warning">
+
+                        HR Employee profile not found.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Today's Attendance -->
+
+    <div class="col-md-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+
+                    ⏰ Today's Attendance
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                {% if today_attendance %}
+
+                    <p>
+
+                        <strong>Time In :</strong>
+
+                        {{ today_attendance.check_in }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Time Out :</strong>
+
+                        {% if today_attendance.check_out %}
+
+                            {{ today_attendance.check_out }}
+
+                        {% else %}
+
+                            --
+
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Status :</strong>
+
+                        {% if today_attendance.check_out %}
+
+                            <span class="badge bg-primary">
+
+                                Completed
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+
+                                Working
+
+                            </span>
+
+                        {% endif %}
+
+                    </p>
+
+                    {% if not today_attendance.check_out %}
+
+                        <a href="{% url 'time_out' %}"
+                           class="btn btn-danger">
+
+                            Time Out
+
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="alert alert-warning">
+
+                        You haven't checked in today.
+
+                    </div>
+
+                    <a href="{% url 'time_in' %}"
+                       class="btn btn-success">
+
+                        Time In
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h6>Total Employees</h6>
+                <h2>{{ total_employees }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h6>Departments</h6>
+                <h2>{{ total_departments }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-dark text-white shadow">
+            <div class="card-body">
+                <h6>Designations</h6>
+                <h2>{{ total_designations }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning shadow">
+            <div class="card-body">
+                <h6>Pending Leaves</h6>
+                <h2>{{ pending_leaves }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<br>
+
+<div class="row g-3">
+
+    <div class="col-md-4">
+        <div class="card border-success shadow">
+            <div class="card-body text-center">
+                <h6>Present Today</h6>
+                <h3 class="text-success">{{ present_today }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-danger shadow">
+            <div class="card-body text-center">
+                <h6>Absent Today</h6>
+                <h3 class="text-danger">{{ absent_today }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-warning shadow">
+            <div class="card-body text-center">
+                <h6>Late Today</h6>
+                <h3 class="text-warning">{{ late_today }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                Department Distribution
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="departmentChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                Recent Leave Requests
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-sm">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Employee</th>
+                            <th>Leave</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for leave in recent_leaves %}
+
+                        <tr>
+
+                            <td>{{ leave.employee }}</td>
+
+                            <td>{{ leave.leave_type }}</td>
+
+                            <td>
+
+                                {% if leave.status == 'Approved' %}
+
+                                <span class="badge bg-success">
+
+                                    Approved
+
+                                </span>
+
+                                {% elif leave.status == 'Rejected' %}
+
+                                <span class="badge bg-danger">
+
+                                    Rejected
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Pending
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="3">
+
+                                No Leave Requests
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('departmentChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: {{ department_labels|safe }},
+
+        datasets: [{
+
+            data: {{ department_counts|safe }}
+
+        }]
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

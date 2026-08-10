@@ -20,6 +20,20 @@ urlpatterns = [
     # ----------------------
     path('leaves/', views.leave_list, name='leave_list'),
     path('leaves/add/', views.add_leave, name='add_leave'),
-    path('leaves/edit/<int:pk>/', views.edit_leave, name='edit_leave'),
-    path('leaves/delete/<int:pk>/', views.delete_leave, name='delete_leave'),
+    # path('leaves/edit/<int:pk>/', views.edit_leave, name='edit_leave'),
+    # path('leaves/delete/<int:pk>/', views.delete_leave, name='delete_leave'),
+    path('leave/approve/<int:pk>/', views.approve_leave, name='approve_leave'),
+    path('leave/reject/<int:pk>/', views.reject_leave, name='reject_leave'),
+    path(
+        'api/leaves/',
+        views.leave_api_list,
+        name='leave-api-list'
+    ),
+
+    path(
+        'api/leaves/<int:pk>/',
+        views.leave_api_detail,
+        name='leave-api-detail'
+    ),
+
 ]

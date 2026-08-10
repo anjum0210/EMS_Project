@@ -1,0 +1,78 @@
+<div class="bg-dark text-white vh-100 shadow-lg">
+
+    <!-- Logo -->
+    <div class="text-center py-4 border-bottom border-secondary">
+        <h3 class="fw-bold mb-1">WorkSphere</h3>
+        <small class="text-light">Employee Portal</small>
+    </div>
+
+    <!-- User -->
+    <div class="text-center py-3 border-bottom border-secondary">
+        <i class="bi bi-person-circle display-4"></i>
+
+        <h6 class="mt-2 mb-0">
+            {{ request.user.username }}
+        </h6>
+
+        <small class="text-success">
+            Employee
+        </small>
+    </div>
+
+    <!-- Menu -->
+    <ul class="nav flex-column p-3">
+
+        <li class="nav-item mb-2">
+            <a href="{% url 'dashboard' %}" class="nav-link text-white">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+
+            <a href="{% url 'employee_profile' %}" class="nav-link text-white">
+                <i class="bi bi-person me-2"></i>
+                My Profile
+            </a>
+        </li>
+
+        <li class="nav-item">
+
+            <a href="{% url 'my_attendance' %}"
+            class="nav-link text-white">
+
+                <i class="bi bi-clock-history me-2"></i>
+
+                My Working Hours
+
+            </a>
+
+        </li>
+
+        <li class="nav-item mb-2">
+            <a href="{% url 'apply_leave' %}" class="nav-link text-white">
+                <i class="bi bi-calendar-plus me-2"></i>
+                Apply Leave
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a href="{% url 'leave_list' %}" class="nav-link text-white">
+                <i class="bi bi-calendar-check me-2"></i>
+                My Leave History
+            </a>
+        </li>
+
+        <hr class="border-secondary">
+
+        <li class="nav-item">
+            <a href="{% url 'accounts:logout' %}" class="nav-link text-danger">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>

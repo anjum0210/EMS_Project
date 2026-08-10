@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Welcome Card -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h3>Welcome, {{ user.username }} 👋</h3>
+        <p class="text-muted">Employee Dashboard</p>
+    </div>
+
+    <!-- Quick Stats Row -->
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card text-center p-3 shadow-sm">
+                <h5>Profile</h5>
+                <p class="text-muted">View your details</p>
+                <a href="#" class="btn btn-primary btn-sm">Go</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center p-3 shadow-sm">
+                <h5>Attendance</h5>
+                <p class="text-muted">Check in / Check out</p>
+                <a href="#" class="btn btn-success btn-sm">Go</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center p-3 shadow-sm">
+                <h5>Leave</h5>
+                <p class="text-muted">Apply for leave</p>
+                <a href="#" class="btn btn-warning btn-sm">Go</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Optional Info Section -->
+    <div class="card mt-4 p-3 shadow-sm">
+        <h6>Quick Info</h6>
+        <p class="mb-0">This is your employee portal. Use it to manage attendance, profile, and leave requests.</p>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -44,8 +44,10 @@ def logout_view(request):
     logout(request)
     return redirect("accounts:login")
 
+
 @login_required
 @allowed_roles(['Admin'])
+
 def user_list(request):
 
     users = User.objects.all().order_by("username")

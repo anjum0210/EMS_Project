@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Delete Leave Request</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-warning">
+                        <strong>Warning!</strong> This action cannot be undone.
+                    </div>
+
+                    <p><strong>Leave Type:</strong> {{ leave.leave_type }}</p>
+
+                    <p><strong>From:</strong> {{ leave.start_date }}</p>
+
+                    <p><strong>To:</strong> {{ leave.end_date }}</p>
+
+                    <p><strong>Reason:</strong> {{ leave.reason }}</p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if leave.status == "Pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+
+                        {% elif leave.status == "Approved" %}
+                            <span class="badge bg-success">Approved</span>
+
+                        {% else %}
+                            <span class="badge bg-danger">Rejected</span>
+
+                        {% endif %}
+                    </p>
+
+                    <hr>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-danger">
+                            Yes, Delete Leave
+                        </button>
+
+                        <a href="{% url 'my_leaves' %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

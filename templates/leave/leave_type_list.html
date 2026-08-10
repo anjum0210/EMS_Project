@@ -28,25 +28,21 @@
 
             <tbody>
 
-                {% for leave_type in leave_types %}
+                {% for type in types %}
 
                 <tr>
-                    <td>{{ leave_type.name }}</td>
-                    <td>{{ leave_type.total_days }}</td>
-                    <td>{{ leave_type.description }}</td>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ type.name }}</td>
+                    <td>{{ type.description }}</td>
 
                     <td>
-
-                        <a href="{% url 'edit_leave_type' leave_type.id %}"
-                           class="btn btn-warning btn-sm">
+                        <a href="{% url 'edit_leave_type' type.id %}" class="btn btn-warning btn-sm">
                             Edit
                         </a>
 
-                        <a href="{% url 'delete_leave_type' leave_type.id %}"
-                           class="btn btn-danger btn-sm">
+                        <a href="{% url 'delete_leave_type' type.id %}" class="btn btn-danger btn-sm">
                             Delete
                         </a>
-
                     </td>
 
                 </tr>

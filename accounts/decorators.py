@@ -1,26 +1,26 @@
+from django.shortcuts import redirect
 from functools import wraps
-from django.core.exceptions import PermissionDenied
 
 
-def allowed_roles(allowed_roles=[]):
+def allowed_roles(roles=None):
+    if roles is None:
+        roles = []
 
     def decorator(view_func):
-
         @wraps(view_func)
         def wrapper(request, *args, **kwargs):
 
-            if not request.user.is_authenticated:
-                raise PermissionDenied
-
-            user_groups = request.user.groups.values_list(
-                'name',
-                flat=True
-            )
-
-            if any(role in user_groups for role in allowed_roles):
+            # superuser bypass
+            if request.user.is_superuser:
                 return view_func(request, *args, **kwargs)
 
-            raise PermissionDenied
+            # group check
+            user_groups = request.user.groups.values_list('name', flat=True)
+
+            if any(role in user_groups for role in roles):
+                return view_func(request, *args, **kwargs)
+
+            return redirect("dashboard")
 
         return wrapper
 

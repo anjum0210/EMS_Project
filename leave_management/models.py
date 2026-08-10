@@ -1,6 +1,6 @@
 from django.db import models
 from employee.models import Employee
-
+from django.contrib.auth.decorators import login_required
 
 class LeaveType(models.Model):
     name = models.CharField(max_length=100)
@@ -38,3 +38,49 @@ class Leave(models.Model):
 
     def __str__(self):
         return f"{self.employee} - {self.leave_type}"
+    
+
+    
+@login_required
+def edit_leave(request, pk):
+
+    employee = get_object_or_404(Employee, user=request.user)
+
+    leave = get_object_or_404(
+        Leave,
+        pk=pk,
+        employee=employee
+    )
+
+    if leave.status != "Pending":
+        messages.error(
+            request,
+            "Only pending leave requests can be edited."
+        )
+        return redirect("my_leaves")
+
+    form = LeaveForm(
+        request.POST or None,
+        instance=leave
+    )
+
+    if form.is_valid():
+        form.save()
+
+        messages.success(
+            request,
+            "Leave updated successfully."
+        )
+
+        return redirect("my_leaves")
+
+    context = {
+        "form": form,
+        "leave": leave
+    }
+
+    return render(
+        request,
+        "employee/edit_leave.html",
+        context
+    )

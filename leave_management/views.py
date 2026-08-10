@@ -1,8 +1,17 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.permissions import AllowAny
+from .serializers import LeaveSerializer
 
 from .models import LeaveType, Leave
 from .forms import LeaveTypeForm, LeaveForm
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from accounts.decorators import allowed_roles
 
 
 # --------------------------
@@ -24,7 +33,14 @@ def leave_dashboard(request):
 # --------------------------
 def leave_type_list(request):
     types = LeaveType.objects.all()
-    return render(request, 'leaves/leave_type_list.html', {'types': types})
+
+    return render(
+        request,
+        'leave/leave_type_list.html',
+        {
+            'types': types
+        }
+    )
 
 
 def add_leave_type(request):
@@ -37,7 +53,7 @@ def add_leave_type(request):
     else:
         form = LeaveTypeForm()
 
-    return render(request, 'leaves/leave_type_form.html', {'form': form})
+    return render(request, 'leave/add_leave_type.html', {'form': form})
 
 
 def edit_leave_type(request, pk):
@@ -61,10 +77,25 @@ def delete_leave_type(request, pk):
 
 # --------------------------
 # LEAVE VIEWS
-# --------------------------
+# -------------------------
+
+
+@login_required
 def leave_list(request):
-    leaves = Leave.objects.select_related('leave_type').all()
-    return render(request, 'leaves/leave_list.html', {'leaves': leaves})
+
+    # HR sees only employee leave requests
+    leaves = Leave.objects.select_related(
+        'leave_type',
+        'employee'
+    ).filter(
+        employee__user__groups__name='Employee'
+    ).order_by('-applied_on')
+
+    return render(
+        request,
+        'leave/leave_list.html',
+        {'leaves': leaves}
+    )
 
 
 def add_leave(request):
@@ -80,20 +111,111 @@ def add_leave(request):
     return render(request, 'leaves/leave_form.html', {'form': form})
 
 
-def edit_leave(request, pk):
+
+@login_required
+@allowed_roles(['HR'])
+def approve_leave(request, pk):
+
     leave = get_object_or_404(Leave, pk=pk)
-    form = LeaveForm(request.POST or None, instance=leave)
 
-    if form.is_valid():
-        form.save()
-        messages.success(request, "Leave updated successfully")
-        return redirect('leave_list')
+    leave.status = "Approved"
+    leave.save()
 
-    return render(request, 'leaves/leave_form.html', {'form': form})
+    messages.success(request, "Leave Approved Successfully")
 
-
-def delete_leave(request, pk):
-    leave = get_object_or_404(Leave, pk=pk)
-    leave.delete()
-    messages.success(request, "Leave deleted successfully")
     return redirect('leave_list')
+
+
+@login_required
+@allowed_roles(['HR'])
+def reject_leave(request, pk):
+
+    leave = get_object_or_404(Leave, pk=pk)
+
+    leave.status = "Rejected"
+    leave.save()
+
+    messages.error(request, "Leave Rejected")
+
+    return redirect('leave_list')
+
+
+
+@api_view(['GET', 'POST'])
+@permission_classes([AllowAny])
+def leave_api_list(request):
+
+    if request.method == 'GET':
+        leaves = Leave.objects.all().order_by('-applied_on')
+        serializer = LeaveSerializer(leaves, many=True)
+        return Response(serializer.data)
+
+    elif request.method == 'POST':
+        serializer = LeaveSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(
+                serializer.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+@api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
+@permission_classes([AllowAny])
+def leave_api_detail(request, pk):
+
+    try:
+        leave = Leave.objects.get(pk=pk)
+    except Leave.DoesNotExist:
+        return Response(
+            {"error": "Leave not found"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    if request.method == 'GET':
+        serializer = LeaveSerializer(leave)
+        return Response(serializer.data)
+
+    elif request.method == 'PUT':
+        serializer = LeaveSerializer(
+            leave,
+            data=request.data
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    elif request.method == 'PATCH':
+        serializer = LeaveSerializer(
+            leave,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    elif request.method == 'DELETE':
+        leave.delete()
+
+        return Response(
+            {"message": "Leave deleted successfully"},
+            status=status.HTTP_204_NO_CONTENT
+        )

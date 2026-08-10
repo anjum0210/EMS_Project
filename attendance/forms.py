@@ -6,7 +6,14 @@ class AttendanceForm(forms.ModelForm):
 
     class Meta:
         model = Attendance
-        fields = '__all__'
+        fields = [
+            'employee',
+            'date',
+            'check_in',
+            'check_out',
+            'status',
+            'remarks',
+        ]
 
         widgets = {
             'date': forms.DateInput(

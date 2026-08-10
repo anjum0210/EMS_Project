@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <h2 class="mb-3">
+            👑 Admin Dashboard
+        </h2>
+
+        <p class="text-muted">
+            Welcome <strong>{{ request.user.username }}</strong>.
+            You have full access to the HRMS.
+        </p>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5>Total Employees</h5>
+                        <h2>{{ total_employees }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5>Departments</h5>
+                        <h2>{{ total_departments }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5>Pending Leaves</h5>
+                        <h2>{{ pending_leaves }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5>Present Today</h5>
+                        <h2>{{ present_today }}</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
